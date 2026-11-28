@@ -1,7 +1,12 @@
-var C="brainova-v3";
+var C="brainova-v4";
 self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(["./","./index.html","./icon-192.png"])}).catch(function(){}))});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C&&x.indexOf("brainova-cfg")<0}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;
+ var isPage=e.request.mode==="navigate"||e.request.destination==="document";
+ if(isPage){
+  e.respondWith(fetch(e.request).then(function(r){if(r&&r.ok)caches.open(C).then(function(c){c.put(e.request,r.clone())});return r}).catch(function(){return caches.open(C).then(function(c){return c.match(e.request,{ignoreSearch:true}).then(function(m){return m||c.match("./index.html")})})}));
+  return
+ }
  e.respondWith(caches.open(C).then(function(c){return c.match(e.request,{ignoreSearch:true}).then(function(m){
   var net=fetch(e.request).then(function(r){if(r&&r.ok)c.put(e.request,r.clone());return r}).catch(function(){return m||c.match("./index.html")});
   return m||net})}))});

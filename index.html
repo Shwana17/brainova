@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl">
-<head>
+<head><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b1c5a">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BRAINOVA</title>
@@ -2866,5 +2866,5 @@ var home0=home;home=function(){home0();var mp=document.getElementById("mp");if(m
 
 if(!ST.ui)uiPick();else{applyUI();home()}
 </script>
-</body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script></body>
 </html>
